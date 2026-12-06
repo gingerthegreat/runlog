@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Log tests</title>
+  <style>
+    body { background: #0B0B0D; color: #F4F4F5; font: 15px/1.45 -apple-system, system-ui, sans-serif; padding: 24px 16px; max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 22px; }
+    .t { padding: 6px 0; border-top: 1px solid #2A2A2F; }
+    .ok::before { content: "✓ "; color: #8E8E93; }
+    .fail { color: #FF9F0A; }
+    .fail::before { content: "✗ "; }
+    .err { color: #8E8E93; font-size: 13px; margin-left: 18px; }
+  </style>
+</head>
+<body>
+  <h1 id="summary">Running…</h1>
+  <div id="out"></div>
+  <script type="module">
+    import { run } from './harness.js';
+    import './time.test.js';
+    import './plan.test.js';
+    import './io.test.js';
+    const results = await run();
+    const failed = results.filter((r) => !r.ok);
+    document.getElementById('summary').textContent = `${results.length - failed.length} / ${results.length} passed`;
+    const out = document.getElementById('out');
+    for (const r of results) {
+      const row = document.createElement('div');
+      row.className = `t ${r.ok ? 'ok' : 'fail'}`;
+      row.textContent = r.name;
+      if (!r.ok) {
+        const e = document.createElement('div');
+        e.className = 'err';
+        e.textContent = r.error;
+        row.append(e);
+      }
+      out.append(row);
+    }
+    window.__results = results;
+  </script>
+</body>
+</html>

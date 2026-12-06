@@ -1,0 +1,16 @@
+# Personal health data: never commit. Load it on the phone with "Load my data".
+training-data.json
+runlog-*.json
+runlog-*.csv
+*.health.json
+
+# Local notes and tooling
+claude-code-prompt.md
+.claude/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
